@@ -1,0 +1,16 @@
+# Data: never uploaded (personal data, GDPR, and GitHub 100 MB limit)
+raw data/
+data_clean/
+data_enriched/
+*.zip
+*.json
+*.jsonl
+*.csv
+*.parquet
+*.xlsx
+
+# Python / Jupyter clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
