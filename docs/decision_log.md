@@ -36,7 +36,7 @@ Running record of data and design decisions. Each entry: decision, reason, conse
 - Politeness pause of 1.5 to 3 seconds per request; after 10 consecutive errors a 10-minute pause; after three such pauses the run stops. Finished videos are skipped on restart; errors are retried.
 - Coverage (share of views in the window whose video has `ok` metadata) is reported, together with the share of videos no longer available, as part of the data description.
 
-## 2026-11-01 Speed test result and parallel collection
+## Speed test result and parallel collection
 
 - Speed test (20 most-viewed seeds, pause 1.5 to 3 s): 7.4 s per video, of which about 5 s is TikTok serving the page. One collector would need about 130 hours for 62,958 seeds.
 - Decision: pause shortened to 0.5 to 1.5 s and three collectors run in parallel on interleaved thirds of the seed list (`src/enrich_pilot.py --part k --of 3`), each writing its own file. Expected effective rate about 2 s per video, about 35 hours. Blocking protection unchanged per collector.
@@ -63,3 +63,20 @@ Running record of data and design decisions. Each entry: decision, reason, conse
 **Donor 12 is the main data-quality concern**: highest unavailability (21 percent of views), zero-gap artefacts (33 percent), no like or save data in the window, and the second-highest usage intensity. Every main result should be checked with donor 12 excluded.
 
 **Descriptive pattern, not a test.** In 9 of 10 donors branded content is watched to a lower share than other content (overall 0.26 versus 0.42); donor 12 is the exception. With 10 donors, donor-level correlations are descriptive only; hypotheses are tested at view level with mixed models (notebook 05).
+
+## Provisional models for the data presentation (notebook 05)
+
+**Status.** Provisional. Notebook 05 exists to show preliminary results on 6 November 2026 meeting; the final models will be rebuilt once the window, usage index and outcome are decided with the supervisor.
+
+**Design.** Views nested in donors, random intercept per donor (statsmodels MixedLM, REML, Powell optimiser: the default L-BFGS optimiser collapsed the donor variance to zero). Share watched in percentage points, usage intensity standardised across donors, engagement as a linear probability (0 or 100) so coefficients read as percentage points. H2 also estimated as a logistic model with donor fixed effects. H4 = a (H1 without donor 12) times b, Monte Carlo interval with 20,000 draws, seed 2026.
+
+**Results on pilot_60d (associations only).**
+- Variance of share watched: 6.0 percent between donors, 9.5 percent between sessions; most variation is from video to video.
+- H1: usage intensity +4.1 points per SD (95% CI -1.0 to 9.2), opposite to the expected sign and not distinguishable from zero; same picture in all robustness checks (without donor 12, 105 s sessions, zero gaps as 0, replays to 200). Exploratory within-donor version (minutes per day in the previous 7 days, relative to the donor's own average): -0.18 points per SD (p = 0.054), expected sign but very small.
+- Branded content is watched 21 points less than other content of the same length; the gap is about 2 points smaller per SD of usage intensity.
+- H2: branded views watched 10 points more than the donor's usual are 1.3 points more likely to be liked, saved or shared (logit odds ratio 1.49). Caveat: engaging keeps the donor on the video longer, so part of this is mechanical.
+- H3: usage intensity -0.2 points (CI -3.3 to 2.9): no association.
+- H4: indirect association 1.1 points (CI -1.6 to 5.3) with the between-donor b-path; not distinguishable from zero and, given H1, not in the expected (negative) direction.
+- Only 250 engagements with branded content (2.75 percent of 9,098 branded views with share watched, 9 donors, two donors with none).
+
+**Open questions for the supervisor.** Number of donors and reliance on within-donor variation; operationalisation and window of usage intensity; dark posts (the ads themselves) have no share watched; timing overlap between engagement and share watched; donor 12; sessions as a third level.
