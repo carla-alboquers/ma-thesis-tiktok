@@ -21,5 +21,4 @@ repository for privacy reasons. Video metadata is collected with Pyktok
 - `output/`         figures and tables used in the thesis
 
 ## Setup
-Open `notebooks/00_setup.ipynb` in Jupyter and run all cells. It installs the
-packages into the Python that Jupyter uses and writes `requirements.txt`.
+Install the packages with `pip install -r requirements.txt` (Python 3.13, Anaconda).

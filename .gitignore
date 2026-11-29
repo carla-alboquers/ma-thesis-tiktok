@@ -14,3 +14,6 @@ data_enriched/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Old pilot analysis kept locally only, not part of the final repository
+_archive/

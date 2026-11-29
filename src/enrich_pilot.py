@@ -8,6 +8,9 @@
 #   caffeinate -i ~/opt/anaconda3/bin/python src/enrich_pilot.py --part 2 --of 3   (second tab)
 #   caffeinate -i ~/opt/anaconda3/bin/python src/enrich_pilot.py --part 3 --of 3   (third tab)
 #
+# Full history (13 Nov 2026): build seeds_full.json with notebooks/02b_full_history_seeds.ipynb, then use
+# --label full in all three tabs. Common-window videos (priority 1) come first in every part.
+#
 # Stop with Ctrl+C. Restarting the same command continues where it stopped: finished videos are
 # skipped (across all part files and all window labels), videos that ended in a technical error are retried.
 
@@ -18,6 +21,7 @@ import os
 import sys
 import glob
 import argparse
+import re
 import pyktok as pyk
 
 # ---------------------------------------------------------------- parameters
@@ -30,6 +34,8 @@ PAUSE_MIN = 0.5         # seconds, politeness pause after each request (TikTok i
 PAUSE_MAX = 1.5
 REPORT_EVERY = 100      # print progress every N videos
 MAX_ITEMS = None        # None = all remaining seeds; set a number to limit a run
+# Pattern for the start of an output line: {"video_id": "...", ..., "status": "..."
+HEAD_RE = re.compile(r'\{"video_id": "(\d+)".*?"status": "(\w+)"')
 
 
 # ---------------------------------------------------------------- functions
@@ -46,13 +52,20 @@ def load_seeds(seed_file):
 def load_done_ids(out_pattern):
     # Video IDs with a final result ('ok', 'not_available' or 'dark_post') in ANY output file.
     # 'error' records are retried.
+    # Speed-up for the full run: video_id and status sit at the start of every record, so we only
+    # read the first 400 characters of each line instead of parsing the whole record (raw JSON is large).
     done_ids = set()
     for out_file in glob.glob(out_pattern):
         f = open(out_file, 'r')
         for line in f:
-            record = json.loads(line)
-            if record['status'] in ['ok', 'not_available', 'dark_post']:
-                done_ids.add(record['video_id'])
+            match = HEAD_RE.match(line[:400])
+            if match is None:                       # unexpected layout: fall back to a full parse
+                record = json.loads(line)
+                video_id, status = record['video_id'], record['status']
+            else:
+                video_id, status = match.group(1), match.group(2)
+            if status in ['ok', 'not_available', 'dark_post']:
+                done_ids.add(video_id)
         f.close()
     return done_ids
 
