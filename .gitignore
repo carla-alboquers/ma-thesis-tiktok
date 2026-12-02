@@ -17,3 +17,12 @@ __pycache__/
 
 # Old pilot analysis kept locally only, not part of the final repository
 _archive/
+
+# R clutter (the workspace file can hold the donation data)
+.RData
+.RDataTmp*
+.Rhistory
+.Rproj.user/
+
+# Plots written by the R script (output/ stays local, like the tables)
+output/*.png

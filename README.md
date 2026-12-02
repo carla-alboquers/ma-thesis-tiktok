@@ -17,9 +17,10 @@ repository for privacy reasons. Video metadata is collected with Pyktok
 - `raw data/`       the 12 donation files as received (read-only, ignored by Git)
 - `notebooks/`      numbered notebooks, run in order
 - `src/`            Python scripts for the long metadata collection runs
+- `analysis/`       R script that estimates the models
 - `data_clean/`     tables built from the raw donations (ignored by Git)
 - `data_enriched/`  Pyktok output (ignored by Git)
-- `output/`         tables written by the notebooks (ignored by Git)
+- `output/`         tables and plots written by the notebooks and the R script (ignored by Git)
 
 ## Notebooks
 Data collection:
@@ -34,10 +35,18 @@ Dataset:
 - `12_branded_engagement`       branded content flags and likes, saves and shares per view
 - `13_usage_intensity`          usage intensity per donor and week
 - `14_codebook`                 codebook of the final files
+- `15_analysis_file`            one row per view that can enter the models, with the two sample flags
+
+Descriptives:
+- `16_descriptives`             descriptive tables and figures of the two samples
 
 ## Analysis
-The data preparation is done in Python. The models are estimated in R; the script
-will be added to this repository.
+The data preparation is done in Python. The models are estimated in R with
+`analysis/20_models.R`. The script reads `data_clean/analysis_views.csv` (written by
+notebook 15) and writes one table per model and two plots to `output/`.
+Run it with the project folder as the working directory.
 
 ## Setup
-Install the packages with `pip install -r requirements.txt` (Python 3.13, Anaconda).
+Python: install the packages with `pip install -r requirements.txt` (Python 3.13, Anaconda).
+
+R (version 4.5.1): install the packages with `install.packages(c("sandwich", "lmtest", "car"))`.
