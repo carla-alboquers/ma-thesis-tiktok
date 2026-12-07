@@ -1,7 +1,7 @@
 # Fast Pyktok-style enrichment of the full donation history (13 Nov 2026).
 #
 # Same input (seeds_<label>.json) and same output format (one JSON record per video in
-# data_enriched/videos_<label>_fast.jsonl) as src/enrich_pilot.py, so notebook 04 reads it unchanged.
+# data_enriched/videos_<label>_fast.jsonl) as src/enrich_pilot.py, so notebook 10 reads all files in the same way.
 # What is new, following Javier's note "Speeding Up TikTok Metadata Scraping" (6 Nov 2026):
 #   - ONE process with 8 threads instead of three Terminal tabs (several copies only share TikTok's limit)
 #   - one kept-alive connection pool (requests.Session) instead of a new connection per video

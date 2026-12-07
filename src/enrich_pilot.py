@@ -1,4 +1,4 @@
-# Enrich the pilot seeds with Pyktok. Same logic as notebooks/03_enrich_pyktok.ipynb, without the prototyping guard.
+# Enrich the pilot seeds (pilot_30d and pilot_60d) with Pyktok. Same logic as notebooks/03_enrich_pyktok.ipynb, without the prototyping guard.
 #
 # The seed list is split into N_PARTS equal interleaved parts so that several collectors can run in
 # parallel, one per Terminal tab, each writing its own output file. Run from the project folder with
@@ -8,8 +8,8 @@
 #   caffeinate -i ~/opt/anaconda3/bin/python src/enrich_pilot.py --part 2 --of 3   (second tab)
 #   caffeinate -i ~/opt/anaconda3/bin/python src/enrich_pilot.py --part 3 --of 3   (third tab)
 #
-# Full history (13 Nov 2026): build seeds_full.json with notebooks/02b_full_history_seeds.ipynb, then use
-# --label full in all three tabs. Common-window videos (priority 1) come first in every part.
+# The full history (seeds_full.json from notebooks/02b_full_history_seeds.ipynb) was collected with the
+# faster script src/enrich_fast.py instead.
 #
 # Stop with Ctrl+C. Restarting the same command continues where it stopped: finished videos are
 # skipped (across all part files and all window labels), videos that ended in a technical error are retried.
