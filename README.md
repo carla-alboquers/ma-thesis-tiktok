@@ -20,16 +20,8 @@ one minute per day and are left out of the models, but kept in the cleaned data)
 All findings are framed as predictive associations, not causal effects.
 
 ## Data
-The data are **not** included in this repository: they contain personal data (GDPR) and are
-too large for GitHub. The raw, enriched and cleaned data are handed in separately to the
-supervisor and the second reader. To reproduce the analysis, place them in the project folder
-as follows:
-
-- `raw data/master-2/`  the 12 anonymised donation files as received (`master_2104149_<donor>.json`)
-- `data_enriched/`      the Pyktok output (video metadata) and the seed files
-- `data_clean/`         the tables built from the donations, including the analysis file
-
-These folders, and the files in `output/`, are listed in `.gitignore`.
+The data are not included in this repository because of their size. The raw, enriched and
+cleaned data are handed in separately to the supervisor and the second reader.
 
 ## Folder structure
 - `notebooks/`  Python notebooks for data collection and data preparation, numbered in run order
